@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf8fc">
+  <meta name="description" content="Mainkan SIGAP dan pilih tindakan untuk mencegah cacingan dalam lima situasi sehari-hari.">
+  <title>SIGAP: Putus Jalur Cacing!</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2300649d'/%3E%3Cpath d='m8 16 5 5L24 10' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="assets/audio/score.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 32 32">
+      <path d="M16 3c3.6 2.7 7.2 3.4 11 3.6v8.2c0 6-4.5 11.5-11 14.2C9.5 26.3 5 20.8 5 14.8V6.6c3.8-.2 7.4-.9 11-3.6Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="m11 16 3.5 3.5 6.5-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24">
+      <path d="M10.5 6 6.2 9.5H3.5v5h2.7l4.3 3.5V6ZM15 9a4.3 4.3 0 0 1 0 6m2.6-8.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24">
+      <path d="M10.5 6 6.2 9.5H3.5v5h2.7l4.3 3.5V6Zm4.5 3.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M7 4.7a1 1 0 0 1 1.5-.85l12 7.3a1 1 0 0 1 0 1.7l-12 7.3A1 1 0 0 1 7 19.3Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24">
+      <path d="M4.5 11a7.5 7.5 0 1 1 1.6 5.6M4.5 5.5v6h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24">
+      <path d="M12 2.5V14m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24">
+      <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24">
+      <path d="M8 12V5a2 2 0 1 1 4 0v6l2-.7 2 .7 2 .3c1.2.2 2 1 2 2.2v2.1c0 3.5-2.4 6-5.8 6h-1.4c-2 0-3.5-.7-4.7-2.3l-3.5-4.5a1.7 1.7 0 0 1 2.5-2.2l1.9 2" fill="#fff" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-wash" viewBox="0 0 48 48">
+      <path d="M7 15h16v-3a5 5 0 0 1 5-5h5v5h-4v9H7Z" fill="#287bbb" stroke="#16476d" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M16 15V9m-5 0h10" stroke="#16476d" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M28 24v5m5-7v4m-10-2v4" stroke="#258fcd" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M11 36c4.2-5.3 7-5 11-3l3 1 10-4a2.6 2.6 0 0 1 2 4.8l-8.5 5a12 12 0 0 1-7 1.1l-5-.5-4 2-4-5Z" fill="#ffb59a" stroke="#a9473b" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="39" cy="17" r="3" fill="#fff" stroke="#64b9df" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-shoe" viewBox="0 0 48 48">
+      <path d="M14 13h10l3 9 11 5c3 1.3 5 3.3 5 6v4H6v-7c0-2.4 2.4-5.1 5-8Z" fill="#ffc464" stroke="#824918" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M6 34h37v4c0 2-2 3-4 3H10c-2.5 0-4-1.5-4-3Z" fill="#fff7de" stroke="#824918" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m21 22 6-1m-3 5 6-2m-2 6 5-3" stroke="#824918" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-food" viewBox="0 0 48 48">
+      <path d="M24 23c-.5-8 3-12 10-14 .4 7-4 12-10 14Z" fill="#78bc57" stroke="#276949" stroke-width="1.8"/>
+      <path d="M22 23c-6.5-1.3-10-4.8-10-11 6 .7 10.5 4 10 11Z" fill="#aed66a" stroke="#276949" stroke-width="1.8"/>
+      <path d="M24 32c-4-9 5-13 11-9 2 1.5 3.5 4.7 2 8Z" fill="#f18a56" stroke="#a74537" stroke-width="1.8"/>
+      <path d="M6 28h36c-1.6 8.2-7.7 13-18 13S7.6 36.2 6 28Z" fill="#69c8e5" stroke="#135b83" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M6 28h36" stroke="#135b83" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-nails" viewBox="0 0 48 48">
+      <path d="m13 37-6-9a2.8 2.8 0 0 1 4.3-3.4l5 4.5V13a2.8 2.8 0 0 1 5.6 0v9-14a2.7 2.7 0 0 1 5.4 0v14-11a2.7 2.7 0 0 1 5.4 0v13-8a2.8 2.8 0 0 1 5.6 0v14c0 7.2-5.2 12.4-12 12.4h-3c-4 0-7.8-1.8-10.3-5.4Z" fill="#ffc0a9" stroke="#a74f43" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M24.5 7.5v3m5.5 0v3m5.6 2v2m-16.4-5V15" stroke="#85583e" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48">
+      <path d="m12 37-6-9a2.7 2.7 0 0 1 4-3.5l5 4.8V14a2.7 2.7 0 0 1 5.4 0v8-13a2.8 2.8 0 0 1 5.6 0v13-10a2.8 2.8 0 0 1 5.6 0v12-7a2.8 2.8 0 0 1 5.6 0v12c0 8-5 13-12 13h-3c-4.4 0-7.6-1.8-10.2-5Z" fill="#ffb49a" stroke="#a74f43" stroke-width="1.8" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="29" rx="3" ry="4" transform="rotate(-32 24 29)" fill="#ffe18b" stroke="#915331" stroke-width="1.3"/>
+      <ellipse cx="32" cy="33" rx="2.5" ry="3.2" transform="rotate(34 32 33)" fill="#ffe18b" stroke="#915331" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="i-soil" viewBox="0 0 48 48">
+      <path d="M4 31c2.3-3.9 6-3.8 8.5-7.5 2.5-3.3 4.7-5.5 9.6-4.8 3.3.4 6-3 10-1.5 3.5 1.4 3.8 6.5 7.5 7.5 3.3.8 4.4 4.3 4.4 6.3v7H4Z" fill="#cc8c58" stroke="#824c31" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M14 33c2-4 4.1-5.3 7-3 4 3.3 6.5 3.8 10-2" fill="none" stroke="#fff1b3" stroke-width="3" stroke-linecap="round"/>
+      <path d="M16 18c0-5-1.8-7.5-6-9m6 8c1-3.5 3.1-5.5 6-6" stroke="#477f48" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-foot" viewBox="0 0 48 48">
+      <path d="M28 18c-4.9.5-8.4 3.6-8.2 8 .2 2.5 1.1 4-.8 7-2 3.4-.6 7.3 3.4 8 6.1 1 7.7-6.2 9.1-9.5 1.6-3.7 5.8-4.3 5.6-8.9-.2-3.4-4.3-5.1-9.1-4.6Z" fill="#ffb398" stroke="#a74f43" stroke-width="1.8"/>
+      <ellipse cx="34.6" cy="12" rx="4.1" ry="5" transform="rotate(21 34.6 12)" fill="#ffc2a8" stroke="#a74f43" stroke-width="1.6"/>
+      <circle cx="25.5" cy="12.5" r="2.8" fill="#ffc2a8" stroke="#a74f43" stroke-width="1.6"/>
+      <circle cx="19.8" cy="17" r="2.3" fill="#ffc2a8" stroke="#a74f43" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-clinic" viewBox="0 0 48 48">
+      <path d="M7 21 24 8l17 13v18H7Z" fill="#f3fcff" stroke="#255e82" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M5 22 24 7l19 15M20 39V28h8v11" fill="none" stroke="#255e82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 14v8m-4-4h8" stroke="#ba4b4b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M12 28h4v5h-4m20-5h4v5h-4" fill="#87cce9" stroke="#255e82" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-family" viewBox="0 0 48 48">
+      <path d="M5 37v-6c0-6 4.5-9.5 10-9.5s10 3.5 10 9.5v6Z" fill="#8ed0ed" stroke="#255e82" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="15" cy="16" r="6" fill="#ffc0a2" stroke="#995443" stroke-width="1.8"/>
+      <path d="M24 39v-4c0-5.8 3.8-9 9-9s9 3.2 9 9v4Z" fill="#ffc86f" stroke="#92592d" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="33" cy="21" r="5" fill="#ffc0a2" stroke="#995443" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-mouth" viewBox="0 0 48 48">
+      <path d="M5 24c6-2 9-10 15-9l4 2 4-2c6-1 10 7 15 9-5 5.5-10.9 11-19 11S10 29.5 5 24Z" fill="#f48682" stroke="#a7394a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8 24c6 .9 11.5-2.1 16-1.8 5-.3 10.5 2.7 16 1.8-4 3.5-9.2 6.4-16 6.4S12.5 27.5 8 24Z" fill="#a7394a"/>
+      <path d="M19.5 30.2c1.4-2.5 6.3-3.5 9.9 0" stroke="#fca8a7" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-raw" viewBox="0 0 48 48">
+      <path d="M20 22c-3.2-3.8-6-5.8-10-5 1.7 4.5 6 6 10 5Zm0 0c0-5.3 3.3-8.5 8-10-.3 5.7-2.6 9-8 10Z" fill="#83bb63" stroke="#366d46" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M19 23c-7-3.5-13 1-12 7.5.7 5.3 4.8 9.5 11 9.5 6.4 0 10.7-4.3 11-9.7.4-6.3-4.9-10.5-10-7.3Z" fill="#f68f60" stroke="#a3473e" stroke-width="2"/>
+      <path d="M34 14c1.4 4.2 7 8.5 7 13a6.8 6.8 0 0 1-13.6 0c0-4.5 5.2-8.9 6.6-13Z" fill="#87ccef" stroke="#266991" stroke-width="1.8" stroke-linejoin="round"/>
+      <ellipse cx="16" cy="31" rx="2.1" ry="3" transform="rotate(-23 16 31)" fill="#ffe4a1" stroke="#a45a39" stroke-width="1"/>
+    </symbol>
+    <symbol id="i-worm" viewBox="0 0 90 65">
+      <path d="M8 49c10 8 22 7 32 2 11-6 13-15 15-27" fill="none" stroke="#fff5e9" stroke-width="22" stroke-linecap="round"/>
+      <path d="M8 49c10 8 22 7 32 2 11-6 13-15 15-27" fill="none" stroke="#a64844" stroke-width="17" stroke-linecap="round"/>
+      <path d="M8 49c10 8 22 7 32 2 11-6 13-15 15-27" fill="none" stroke="#fb9a86" stroke-width="13" stroke-linecap="round"/>
+      <path d="m20 48-3 10m14-11 4 10m6-16 7 8" stroke="#d86f61" stroke-width="2" stroke-linecap="round"/>
+      <path d="M77 25c0 12-8 22-20 22-11 0-19-8-19-20S46 5 57 5s20 8 20 20Z" fill="#fca28e" stroke="#fff5e9" stroke-width="7"/>
+      <path d="M77 25c0 12-8 22-20 22-11 0-19-8-19-20S46 5 57 5s20 8 20 20Z" fill="#fca28e" stroke="#a64844" stroke-width="2.2"/>
+      <ellipse cx="52" cy="23" rx="5.9" ry="7.2" fill="#fff8ef"/>
+      <ellipse cx="66" cy="23" rx="5.9" ry="7.2" fill="#fff8ef"/>
+      <circle cx="54" cy="23.7" r="3.4" fill="#38262a"/>
+      <circle cx="68" cy="23.7" r="3.4" fill="#38262a"/>
+      <circle cx="55" cy="22.4" r="1.2" fill="#fff"/>
+      <circle cx="69" cy="22.4" r="1.2" fill="#fff"/>
+      <path d="M55 33c3.6 1.3 6.9 1.3 10 0-1.1 7-8.2 7.5-10 0Z" fill="#983844"/>
+      <ellipse cx="47.5" cy="33" rx="3.2" ry="1.8" fill="#ed796d"/>
+      <ellipse cx="70" cy="32.5" rx="3" ry="1.7" fill="#ed796d"/>
+    </symbol>
+  </svg>
+
+  <div class="game-shell">
+    <header class="topbar">
+      <div class="wordmark">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
+        <span>SIGAP<span class="brand-accent">!</span></span>
+      </div>
+      <button class="sound-button" id="sound" type="button">
+        <svg aria-hidden="true"><use href="#i-sound"></use></svg>
+        <span>Suara: Hidup</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="panel intro" id="intro" aria-labelledby="intro-title">
+        <div class="intro-art" aria-hidden="true">
+          <svg class="fallback-worm"><use href="#i-worm"></use></svg>
+          <img src="assets/kebun-cacing.jpg" alt="" fetchpriority="high">
+        </div>
+        <div class="intro-content">
+          <h1 id="intro-title" tabindex="-1">Putus Jalur <span>Cacing!</span></h1>
+          <p class="intro-lead">Pilih tindakan SIGAP untuk mencegah cacingan dalam lima situasi sehari-hari.</p>
+          <div class="demo">
+            <div class="demo-art" aria-hidden="true">
+              <span class="demo-card"><svg><use href="#i-wash"></use></svg></span>
+              <svg class="demo-arrow"><use href="#i-arrow"></use></svg>
+              <span class="demo-target"></span>
+              <svg class="demo-finger"><use href="#i-pointer"></use></svg>
+            </div>
+            <div><strong>Geser tindakan ke jalur cacing.</strong><p>Atau ketuk kartu, lalu ketuk target.</p></div>
+          </div>
+          <button class="button primary" id="start" type="button"><svg aria-hidden="true"><use href="#i-play"></use></svg> Main</button>
+        </div>
+        <noscript><p class="noscript">Aktifkan JavaScript di browser untuk bermain.</p></noscript>
+      </section>
+
+      <section class="panel scene" id="scene" aria-labelledby="scene-title" hidden>
+        <div class="progress">
+          <span id="progress-label"></span>
+          <div class="progress-track" id="progress-track" aria-hidden="true"></div>
+        </div>
+        <h1 id="scene-title" tabindex="-1"></h1>
+        <p class="situation" id="situation"></p>
+
+        <div class="board" id="board">
+          <div class="endpoint origin">
+            <span class="endpoint-icon"><svg aria-hidden="true"><use></use></svg></span>
+            <span id="origin-label"></span>
+          </div>
+          <div class="endpoint destination">
+            <span class="endpoint-icon"><svg aria-hidden="true"><use></use></svg></span>
+            <span id="destination-label"></span>
+          </div>
+
+          <svg class="path" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <path id="route" fill="none" vector-effect="non-scaling-stroke" d="M32 64 C55 50 62 82 86 78 S111 46 130 51 S145 62 153 62"/>
+              <path id="route-bridge" fill="none" vector-effect="non-scaling-stroke" d="M153 62 C179 67 199 46 220 55 S252 74 286 60"/>
+              <path id="route-end" fill="none" vector-effect="non-scaling-stroke" d="M286 60 C309 50 325 69 341 58"/>
+            </defs>
+            <g class="route-base"><use href="#route"></use><use href="#route-bridge"></use><use href="#route-end"></use></g>
+            <g class="route-dots"><use href="#route"></use><use href="#route-bridge"></use><use href="#route-end"></use></g>
+            <g class="route-cut"><use href="#route"></use><use href="#route-end"></use></g>
+          </svg>
+          <svg class="route-worm" id="worm" viewBox="0 0 90 65" aria-hidden="true"><use href="#i-worm"></use></svg>
+          <button class="target" id="target" type="button" aria-label="Letakkan kartu di jalur" aria-describedby="instruction">
+            <svg aria-hidden="true"><use href="#i-drop"></use></svg>
+            <span>Taruh di sini</span>
+          </button>
+          <p class="route-label" id="route-label"></p>
+        </div>
+
+        <div class="actions" id="actions">
+          <p class="instruction" id="instruction"></p>
+          <div class="cards" id="cards"></div>
+          <template id="card-template">
+            <button class="action-card" type="button" aria-pressed="false">
+              <span class="grip" aria-hidden="true"><svg><use href="#i-grip"></use></svg></span>
+              <span class="action-text"></span>
+            </button>
+          </template>
+        </div>
+
+        <div class="feedback" id="feedback" hidden>
+          <div class="feedback-body">
+            <span class="feedback-icon"><svg aria-hidden="true"><use></use></svg></span>
+            <div>
+              <h2 id="feedback-title" tabindex="-1" aria-describedby="feedback-text"></h2>
+              <p id="feedback-text"></p>
+            </div>
+          </div>
+          <button class="button primary" id="feedback-button" type="button">
+            <span></span><svg aria-hidden="true"><use></use></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel complete" id="complete" aria-labelledby="complete-title" hidden>
+        <div class="victory-mark" aria-hidden="true"><svg><use href="#i-shield"></use></svg></div>
+        <h1 id="complete-title" tabindex="-1">Hebat, kamu menyelesaikan 5 tantangan SIGAP!</h1>
+        <fieldset class="pledges">
+          <legend>Pilih satu langkah yang akan kamu lakukan hari ini:</legend>
+          <div id="pledge-options"></div>
+        </fieldset>
+        <p class="reminder" id="reminder" role="status" hidden></p>
+        <div class="ending-actions">
+          <button class="button primary" id="show-sigap" type="button" aria-expanded="false" aria-controls="sigap-summary" hidden>Lihat SIGAP lengkap<svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <button class="button secondary" id="restart" type="button"><svg aria-hidden="true"><use href="#i-retry"></use></svg> Main Lagi</button>
+        </div>
+        <div class="sigap-summary" id="sigap-summary" hidden>
+          <h2 id="sigap-title" tabindex="-1">Cegah cacingan dengan SIGAP!</h2>
+          <ul class="sigap-list" id="sigap-list"></ul>
+          <p id="transmission-note"></p>
+          <a href="https://bit.ly/PeduliDenganSIGAP" target="_blank" rel="noopener noreferrer">Buka tautan di poster <span class="sr-only">(tab baru)</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </main>
+  </div>
+</body>
+</html>
