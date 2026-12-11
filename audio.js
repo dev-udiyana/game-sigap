@@ -40,6 +40,27 @@ const sigapAudio = (() => {
     request.catch(() => {});
   }
 
+  function activatePlayback() {
+    if (!available() || !initialize()) return false;
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch {
+      // Older browsers can still play Web Audio under the default session.
+    }
+    sync();
+    // Start a silent buffer inside the tap, before any WAV fetch or decode.
+    try {
+      const unlock = context.createBufferSource();
+      unlock.buffer = context.createBuffer(1, 1, context.sampleRate);
+      unlock.connect(master);
+      unlock.onended = () => unlock.disconnect();
+      unlock.start();
+    } catch {
+      // The normal playback path can still try to start the music.
+    }
+    return true;
+  }
+
   function restIfIdle() {
     if (!playing && !music && effects.size === 0) setContextState(false);
   }
@@ -58,7 +79,7 @@ const sigapAudio = (() => {
       const { sampleRate } = sigapScore;
       const samples = sigapScore.render(name);
       const buffer = context.createBuffer(1, samples.length, sampleRate);
-      buffer.copyToChannel(samples, 0);
+      buffer.getChannelData(0).set(samples);
       return buffer;
     };
     const buffer = load().catch(() => null);
@@ -119,8 +140,7 @@ const sigapAudio = (() => {
 
   function startMusic() {
     playing = true;
-    if (!available() || !initialize()) return;
-    sync();
+    if (!activatePlayback()) return;
     void beginLoop();
     for (const name of ["pick-up", "try-again", "correct", "finish"]) void getBuffer(name);
   }
@@ -155,9 +175,11 @@ const sigapAudio = (() => {
 
   function setMuted(value) {
     muted = value;
-    if (playing && available() && !context) startMusic();
-    sync();
-    if (playing && available() && context && !music) void beginLoop();
+    if (playing && available()) {
+      if (activatePlayback() && !music) void beginLoop();
+    } else {
+      sync();
+    }
   }
 
   function stopMusic({ fade = false } = {}) {
